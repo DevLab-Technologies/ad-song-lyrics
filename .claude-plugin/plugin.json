@@ -1,0 +1,8 @@
+{
+  "name": "ad-song-lyrics",
+  "version": "0.1.0",
+  "description": "Writes advertising song and jingle lyrics for a brand in any language and dialect, with correct meter and rhyme, spelled as pronounced (full tashkeel for Arabic), plus a ready SUNO style prompt.",
+  "author": { "name": "DevLab Technologies" },
+  "keywords": ["jingle", "lyrics", "advertising", "arabic", "suno", "music"],
+  "repository": "https://github.com/DevLab-Technologies/ad-song-lyrics"
+}

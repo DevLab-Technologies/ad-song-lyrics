@@ -1,0 +1,12 @@
+{
+  "name": "ad-song-lyrics",
+  "description": "Ad song and jingle lyrics generator for Arabic dialects, English accents and more, ready for SUNO.",
+  "owner": { "name": "DevLab Technologies" },
+  "plugins": [
+    {
+      "name": "ad-song-lyrics",
+      "source": "./",
+      "description": "Interviews you about the brand, language, country, accent and music, then writes ad lyrics that follow the culture's song structure, meter and rhyme, spelled as pronounced, with a SUNO style prompt."
+    }
+  ]
+}
