@@ -85,7 +85,7 @@ Build the style prompt with the formula in [references/suno-guide.md](references
 1. Draft internally in normal spelling. Put the brand name in the hook and repeat it (2–3× in 30s, 3–5× in 60s); the hook comes in the first 5 seconds for 15–30s ads; end on the CTA.
 2. Check the meter line by line (Arabic: تقطيع عروضي; others: syllable/stress count) so parallel lines carry the same number of sung beats. Check the قافية / rhyme on every line end.
 3. Convert to **pronunciation spelling** using the rules for the chosen accent:
-   - Arabic: full تشكيل on every letter that needs it (حركات، سكون، شدّة، تنوين) and letter substitutions per dialect (e.g. Cairo قلبي → ءَلْبِي، ثلاثة → تَلَاتَة; Sa'idi/Gulf ق → گ; Kuwaiti/Emirati ك → چ and ج → ي where natural). The pronounced spelling equals الكتابة العروضية, which also makes the meter check exact.
+   - Arabic: full تشكيل on every letter that needs it (حركات، سكون، شدّة، تنوين) and the dialect's sounds decided **word by word**, never as a letter replacement (Cairo قلبي → ءَلْبِي and ثلاثة → تَلَاتَة, but رقم → رَقَمْ and ثورة → سَوْرَة). See §2 of [references/arabic-dialects.md](references/arabic-dialects.md). The pronounced spelling equals الكتابة العروضية, which also makes the meter check exact.
    - English and others: respell accent features and the brand name as sung (e.g. UK RP non-rhotic, Southern "y'all", Aussie "arvo") while keeping lines readable.
 4. Self-check: no invented claims, no competitor names, no artist names in the style prompt, no lines from existing songs, culturally and religiously appropriate wording, CTA spelled exactly.
 

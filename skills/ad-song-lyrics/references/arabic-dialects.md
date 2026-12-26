@@ -7,7 +7,7 @@ Write the lyrics the way the singer must pronounce them, not the dictionary spel
 | Sound | Write | Example |
 |---|---|---|
 | Every vowel | full تشكيل: فتحة، ضمة، كسرة، سكون، شدّة | يَلَّا بِينَا |
-| Glottal stop replacing ق | ء (همزة) | قلبي → ءَلْبِي |
+| Glottal stop replacing ق (see §2) | ء (همزة) | قلبي → ءَلْبِي |
 | /g/ (Gulf/Sa'idi/Bedouin ق, Cairo ج) | گ | قلبي (خليجي) → گَلْبِي، جميل (قاهري) → گَمِيل |
 | /tʃ/ ch | چ | كذا (كويتي) → چِذِي |
 | /v/, /p/ (brand names, loanwords) | ڤ ، پ | ڤودافون، پيتزا |
@@ -20,7 +20,49 @@ Write the lyrics the way the singer must pronounce them, not the dictionary spel
 
 If SUNO mispronounces گ or چ on a test generation, keep the letter and add the dialect name in the style prompt; as a last resort replace with the closest standard letter.
 
-## 2. Dialect tree (country → accents)
+## 2. Sound changes belong to words, not letters (read before respelling)
+
+The dialect tree lists what **can** happen to a letter. It does not happen in every word. Never find-and-replace a letter: decide **word by word** how a native of that dialect and accent says it in this line.
+
+**Method** for every word containing ق ج ك ث ذ ظ:
+1. Is it an everyday word, learned at home (body, family, food, counting, common verbs)? → usually shifts.
+2. Is it from school, news, religion, government, science or technology, a proper name, or a deliberately formal or poetic phrase? → usually keeps the original sound (for ث ذ ظ in Egypt, the Levant and Sudan: س ز ز).
+3. Not sure? Keep the original letter for ق ج ك, list the word in the watch list and give the other spelling to try. A kept sound sounds formal; a wrong shift sounds like another word or nonsense.
+4. The same letters can be two words: check the meaning, not the spelling.
+5. When the user corrects a word, their pronunciation wins: apply it to every occurrence and look for other words of the same kind.
+
+### مصر — القاهرة Cairo
+| Letter | Shifts (everyday words) | Does **not** shift this way |
+|---|---|---|
+| ق | قلبي → ءَلْبِي، قال → ءَالْ، وقت → وَءْت، دقيقة → دِءِيءَة، قهوة → ءَهْوَة، قدّام → ءُدَّام | **keeps ق**: الرَّقَمْ (never الرَّئَمْ)، القُرْآنْ، القَاهِرَة، قَانُونْ (law)، قَرَارْ، اقْتِصَادْ، مُوسِيقَى، ثقافة → سَقَافَة |
+| ث | ثلاثة → تَلَاتَة، ثاني → تَانِي، ثمن → تَمَنْ | → س: ثورة → سَوْرَة، مثلاً → مَسَلاً، ثانية (second) → سَانْيَة |
+| ذ | ذهب → دَهَب، ديل، ديب (ذئب) | → ز: إذاعة → إِزَاعَة، ذكي → زَكِي |
+| ظ | ظهر → ضَهْر، ظفر → ضُفْر، عظم → عَضْم | → ز: ظريف → زَرِيف، نظام → نِزَامْ |
+| ج | → گ in **every** word, formal ones too: الجَامِعَة → الگَامْعَة | — |
+
+Pairs: قوي: ءَوِي (very, or strong in casual talk) / قَوِي (strong, formal register) · ءَانُونْ (the qanun instrument) / قَانُونْ (law).
+
+Sounds abstract but still shifts: الحقيقة → الحَءِيءَة، منطقة → مَنْطِءَة. Very common but takes ز, not ض: ظروف → زُرُوفْ. The whole word can change, not just one letter: قريبة (near) → ءُرَيِّبَة. If SUNO misreads a ء in the middle of a word, put the word in the watch list with a second spelling to try.
+
+### Other dialects
+| Dialect | Shifts | Does not shift |
+|---|---|---|
+| صعيدي Sa'idi, سوداني Sudanese | ق → گ in everyday words | formal and religious words keep ق. Sudanese ث ذ ظ: ت د ض in everyday words, س ز ز in words taken from MSA |
+| شامي Levantine urban (سوري، لبناني، فلسطيني) | ق → ء in everyday words | formal and religious words keep ق (القُرْآنْ، الثَّقَافَة → السَّقَافَة). ظ is usually ز, ض only in some words |
+| أردني Jordanian | ق → گ (Bedouin and much male speech) or ء (urban) — ask | formal and religious words keep ق |
+| خليجي Gulf (all) | ق → گ; in some words ج: قدّام → جِدَّامْ، شرقي → شَرْجِي | many formal words keep ق. ث ذ ظ stay as they are |
+| Kuwaiti, Emirati, Qatari, Bahraini ج → ي | some everyday words: رَيَّالْ، مَسْيِدْ | recent and formal words keep ج. Never every ج |
+| Kuwaiti, Iraqi, Gulf ك → چ | some words, mostly next to ِ or ي, and the "you (f.)" ending: أَبُوچْ | most ك stay: أَبُوكْ (to a man) |
+| نجدي Najdi | ق → گ; ك → تس only next to front vowels, mostly older speakers (avoid unless asked) | القُرْآنْ، قَانُونْ keep ق. ث ذ ظ stay |
+| حجازي Hijazi | ق → گ; ثلاثة → تَلَاتَة، ذهب → دَهَبْ | scientific and religious words often keep ق; some words take س ز: ثابت → سَابِتْ، ذاكر → زَاكَرْ. No ك or ج change |
+| عراقي Iraqi | ق → گ (گَالْ); Mosul keeps ق | many formal words keep ق. ث ذ stay |
+| مغربي، جزائري، تونسي | split by word **and** city: some words take گ, others keep ق | never apply ق → گ as a rule. Moroccan ج is j, but گ in some words (گْلَسْ، گَزَّارْ). Interdentals: Morocco and Algiers ت د ض, Tunis keeps ث ذ ظ |
+
+The examples are a starting set, not a complete list. For a word that is not here, apply the method above; do not extend an example to a whole letter.
+
+## 3. Dialect tree (country → accents)
+
+"Key sounds" are tendencies in everyday words. Check every word against §2.
 
 ### الخليج (Gulf)
 | Country | Accents | Key sounds | Signature words |
@@ -64,12 +106,14 @@ Heavy vowel reduction: write many سكون on consonant clusters (كْتَبْت
 ### الفصحى (Modern Standard Arabic)
 Pronunciation spelling = full classical تشكيل including إعراب، تنوين only where sung (pause on سكون at line ends). Use for pan-Arab brands, government, corporate anthems, religious-seasonal ads.
 
-## 3. Picking the recommendation
+## 4. Picking the recommendation
 - Brand domain/phone/address in one country → that country's capital accent.
 - Pan-Gulf brand → Saudi (Najdi-light, widely understood) or "Khaleeji white" (لهجة خليجية بيضاء).
 - Pan-Arab brand → Egyptian Cairo (most widely understood in song) or MSA for formal tone.
 - Rural/agricultural product, local pride campaign → regional accent (Fallahi, Sa'idi, Bedouin).
 - Youth/app/delivery → capital-city street register.
 
-## 4. Mini example (Cairo, pronunciation spelling)
+## 5. Mini example (Cairo, pronunciation spelling)
 Normal: «قلبك فرحان وكل حاجة سهلة» → Sung: «ءَلْبَكْ فَرْحَانْ وِكُلِّ حَاگَة سَهْلَة»
+
+Mixed words in one line: «رقمك في قلبي» → «رَقَمَكْ فِي ءَلْبِي» (رقم keeps ق, قلبي does not).

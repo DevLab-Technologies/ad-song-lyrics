@@ -47,7 +47,7 @@ The same lyrics in normal spelling, so the client can approve the meaning.
 
 ## 8. Pronunciation notes
 - Brand name: official spelling → sung spelling → stress.
-- Dialect sounds applied (e.g. ق → ء، ج → گ).
+- Dialect sounds applied, and the words that keep the original sound (e.g. قلبي → ءَلْبِي، but الرَّقَمْ keeps ق).
 - Anything that needs a native-speaker check.
 
 ## 9. Production tips
